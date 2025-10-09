@@ -68,12 +68,10 @@
                     </p>
 
                     <div class="home-content__subscribe">
-                        <form id="mc-form" class="group" novalidate="true">
-                            <h3  class="email" id="mc-email" >"Book your service"</h3>
-                            <input type="submit" name="subscribe" value="Lets Chat">
-                            <label for="mc-email" class="subscribe-message"></label>
-                        </form>
-                    </div>
+                    <form id="whatsapp-form" class="group" onsubmit="openWhatsApp(event)">
+                        <h3 class="email">Book your service</h3>
+                        <input type="submit" value="Lets Chat">
+                    </form>
                 </div>  <!-- end home-content__text -->
       <div class="col-four home-content__counter">
     <h3>Launching In</h3>
@@ -230,6 +228,65 @@
     <script src="js/jquery-3.2.1.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
+
+
+
+    <style>
+.home-content__subscribe {
+    text-align: center;
+}
+
+/* Style copied from original input to h3 */
+.home-content__subscribe h3.email {
+    display: inline-block;
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 16px;
+    margin-right: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Submit button styling */
+.home-content__subscribe input[type="submit"] {
+    background-color: #006989;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.home-content__subscribe input[type="submit"]:hover {
+    background-color: #014a60;
+}
+</style>
+
+
+<script>
+function openWhatsApp(e) {
+    e.preventDefault();
+
+    // ✅ Your WhatsApp number in international format (no + or spaces)
+    const phoneNumber = "918606642393";
+
+    // ✅ Preset enquiry message
+    const message = encodeURIComponent(
+        "Hello Orryzen Team 👋,\nI’m interested in learning more about your IT services from orryzen.com.\nI’d like to enquire or book a service related to website development, web apps, or digital marketing.\n\nCould you please share more details about your packages and process?"
+    );
+
+    // ✅ WhatsApp API link
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+    // ✅ Open WhatsApp chat in new tab
+    window.open(whatsappURL, "_blank");
+}
+</script>
 
    
 </body>
